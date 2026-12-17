@@ -142,6 +142,14 @@ def cmd_relist(args, store):
     return 0
 
 
+def cmd_clear_relist(args, store):
+    if not store.update(args.sku, {"relist_queued": False}):
+        print(f"SKU not found: {args.sku}")
+        return 1
+    print(f"Cleared relist flag: {args.sku}")
+    return 0
+
+
 def cmd_export(args, store):
     listings = store.all()
     fields = [
@@ -188,6 +196,10 @@ def build_parser():
     p_relist = sub.add_parser("relist", help="Queue a listing for relist")
     p_relist.add_argument("--sku", required=True)
     p_relist.set_defaults(func=cmd_relist)
+
+    p_clear = sub.add_parser("clear-relist", help="Clear the relist flag for a listing")
+    p_clear.add_argument("--sku", required=True)
+    p_clear.set_defaults(func=cmd_clear_relist)
 
     p_export = sub.add_parser("export", help="Export listings to CSV")
     p_export.add_argument("--out", required=True)
