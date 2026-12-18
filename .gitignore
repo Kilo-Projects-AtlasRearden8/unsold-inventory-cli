@@ -1,5 +1,10 @@
-__pycache__/
 *.pyc
+.env
+.env.*
 .pytest_cache/
-inventory.json
+.venv/
+__pycache__/
+dist/*.tmp
 inventory.csv
+inventory.json
+node_modules/
